@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Organize your day, effortlessly.</h1>
+  <p>Create tasks, set reminders, mark them done, and get email notifications — all in one place.</p>
+  {% if not current_user.is_authenticated %}
+    <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+  {% else %}
+    <a class="btn" href="{{ url_for('dashboard') }}">Open Dashboard</a>
+  {% endif %}
+</section>
+{% endblock %}

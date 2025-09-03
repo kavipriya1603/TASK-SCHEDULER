@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card form-card">
+  <h2>{{ action }} Task</h2>
+  <form method="post">
+    <label>Title</label>
+    <input type="text" name="title" required value="{{ task.title if task else '' }}">
+    <label>Description</label>
+    <textarea name="description" rows="4" placeholder="Optional">{{ task.description if task else '' }}</textarea>
+    <div class="grid">
+      <div>
+        <label>Due Date & Time</label>
+        <input type="datetime-local" name="due_date" value="{{ task.due_date.strftime('%Y-%m-%dT%H:%M') if task and task.due_date else '' }}">
+      </div>
+      <div>
+        <label>Remind At</label>
+        <input type="datetime-local" name="remind_at" value="{{ task.remind_at.strftime('%Y-%m-%dT%H:%M') if task and task.remind_at else '' }}">
+      </div>
+    </div>
+    <div class="actions-inline">
+      <a class="btn outline" href="{{ url_for('dashboard') }}">Cancel</a>
+      <button class="btn" type="submit">{{ action }}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

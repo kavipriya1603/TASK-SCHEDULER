@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card form-card">
+  <h2>Create your account</h2>
+  <form method="post">
+    <label>Email</label>
+    <input type="email" name="email" required placeholder="you@example.com">
+    <label>Password</label>
+    <input type="password" name="password" required placeholder="Create a strong password">
+    <button type="submit" class="btn">Sign up</button>
+  </form>
+  <p class="muted">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}
